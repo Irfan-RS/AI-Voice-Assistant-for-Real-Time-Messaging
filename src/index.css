@@ -1,0 +1,290 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 15% 95%; /* #f0f2f5 */
+    --foreground: 200 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 40% 10%;
+
+    --primary: 169 100% 25%; /* WhatsApp light green #008069 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 15% 92%; /* #e9edef */
+    --secondary-foreground: 200 40% 10%;
+
+    --muted: 200 15% 92%;
+    --muted-foreground: 200 15% 45%; /* WhatsApp grey icon #8696a0 */
+
+    --accent: 167 100% 33%; /* WhatsApp light green accent #00a884 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 200 10% 88%; /* #e9edef divider line */
+    --input: 200 10% 88%;
+    --ring: 169 100% 25%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 200 40% 10%;
+    --sidebar-primary: 169 100% 25%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 15% 95%;
+    --sidebar-accent-foreground: 200 40% 10%;
+    --sidebar-border: 200 10% 88%;
+    --sidebar-ring: 169 100% 25%;
+  }
+
+  .dark {
+    --background: 204 41% 7%; /* WhatsApp dark mode bg #0b141a */
+    --foreground: 200 15% 92%; /* #e9edef */
+
+    --card: 204 32% 10%; /* WhatsApp dark sidebars #111b21 */
+    --card-foreground: 200 15% 92%;
+
+    --popover: 204 32% 10%;
+    --popover-foreground: 200 15% 92%;
+
+    --primary: 167 100% 33%; /* #00a884 */
+    --primary-foreground: 204 41% 7%;
+
+    --secondary: 204 22% 16%; /* #202c33 */
+    --secondary-foreground: 200 15% 92%;
+
+    --muted: 204 22% 16%;
+    --muted-foreground: 204 10% 60%; /* #8696a0 */
+
+    --accent: 167 100% 33%;
+    --accent-foreground: 204 41% 7%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 204 22% 14%; /* #222d34 divider */
+    --input: 204 22% 14%;
+    --ring: 167 100% 33%;
+    
+    --sidebar-background: 204 32% 10%;
+    --sidebar-foreground: 200 15% 92%;
+    --sidebar-primary: 167 100% 33%;
+    --sidebar-primary-foreground: 204 41% 7%;
+    --sidebar-accent: 204 22% 14%;
+    --sidebar-accent-foreground: 200 15% 92%;
+    --sidebar-border: 204 22% 14%;
+    --sidebar-ring: 167 100% 33%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  }
+}
+
+@layer components {
+  /* WhatsApp Bubble Styling */
+  .whatsapp-bubble-sent {
+    background-color: #d9fdd3;
+    color: #111b21;
+    border-radius: 8px;
+    border-top-right-radius: 0px;
+    box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+  }
+  .dark .whatsapp-bubble-sent {
+    background-color: #005c4b;
+    color: #e9edef;
+    border-radius: 8px;
+    border-top-right-radius: 0px;
+    box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+  }
+  .whatsapp-bubble-received {
+    background-color: #ffffff;
+    color: #111b21;
+    border-radius: 8px;
+    border-top-left-radius: 0px;
+    box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+  }
+  .dark .whatsapp-bubble-received {
+    background-color: #202c33;
+    color: #e9edef;
+    border-radius: 8px;
+    border-top-left-radius: 0px;
+    box-shadow: 0 1px 0.5px rgba(0,0,0,0.13);
+  }
+  
+  /* WhatsApp Wallpaper */
+  .whatsapp-wallpaper {
+    position: relative;
+    background-color: #efeae2;
+  }
+  .whatsapp-wallpaper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png");
+    background-repeat: repeat;
+    opacity: 0.4; /* Subtle opacity for light theme */
+    pointer-events: none;
+    z-index: 0;
+  }
+  .dark .whatsapp-wallpaper {
+    background-color: #0b141a;
+  }
+  .dark .whatsapp-wallpaper::before {
+    filter: invert(1);
+    opacity: 0.06; /* Subtle opacity for dark theme */
+  }
+  /* Ensure children of wallpaper stay above background */
+  .whatsapp-wallpaper > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .glass-panel {
+    @apply bg-card border border-border shadow-sm;
+  }
+  
+  .glass-button {
+    @apply transition-all duration-300 bg-secondary hover:bg-secondary/80 border border-border shadow-sm;
+  }
+  
+  .neo-inset {
+    @apply bg-secondary border border-border shadow-sm;
+  }
+  
+  .message-input {
+    @apply rounded-xl p-3 bg-card border border-border transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-primary/40 resize-none placeholder:text-muted-foreground/70;
+  }
+  
+  .sidebar-item {
+    @apply p-3 md:p-4 rounded-xl transition-all duration-300 hover:bg-secondary cursor-pointer;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-secondary text-foreground hover:bg-secondary/90;
+  }
+
+  .bottom-tab {
+    @apply flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-200 hover:bg-accent/10 active:scale-95;
+  }
+  
+  .bottom-tab-active {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+  
+  .mobile-input {
+    @apply min-h-[44px] px-4 py-2 rounded-xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all duration-200;
+  }
+  
+  .mobile-button {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl transition-all duration-200 active:scale-95;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.3);
+}
+
+/* Animations */
+.staggered-fade-in > * {
+  animation: fade-in 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.staggered-fade-in > *:nth-child(1) { animation-delay: 0.1s; }
+.staggered-fade-in > *:nth-child(2) { animation-delay: 0.2s; }
+.staggered-fade-in > *:nth-child(3) { animation-delay: 0.3s; }
+.staggered-fade-in > *:nth-child(4) { animation-delay: 0.4s; }
+.staggered-fade-in > *:nth-child(5) { animation-delay: 0.5s; }
+.staggered-fade-in > *:nth-child(6) { animation-delay: 0.6s; }
+.staggered-fade-in > *:nth-child(7) { animation-delay: 0.7s; }
+.staggered-fade-in > *:nth-child(8) { animation-delay: 0.8s; }
+.staggered-fade-in > *:nth-child(9) { animation-delay: 0.9s; }
+.staggered-fade-in > *:nth-child(10) { animation-delay: 1s; }
+
+/* Responsive animations */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  .message-input {
+    @apply text-base; /* Changed from text-16px to text-base */
+  }
+  
+  /* Improve touch targets */
+  button {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Prevent zoom on input focus on iOS */
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* Prevent horizontal scroll on mobile */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Mobile bottom tabs */
+@media (max-width: 768px) {
+  .bottom-tabs {
+    @apply fixed bottom-0 left-0 right-0 bg-background border-t border-border p-2 flex justify-around items-center z-50;
+  }
+  
+  .chat-container {
+    @apply pb-20; /* Add padding to account for bottom tabs */
+  }
+}
